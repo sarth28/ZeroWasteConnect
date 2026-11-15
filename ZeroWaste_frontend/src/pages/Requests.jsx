@@ -3,15 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { getDonationRequests, getNGOById, updateNGO } from '../api';
 import { useAuth } from '../auth/AuthContext';
 
-const categories = [
-  'Baked Goods',
-  'Prepared Meals',
-  'Vegetables',
-  'Fruits',
-  'Dairy',
-  'Canned Goods',
-  'Any',
-];
+const categories = [  'Baked Goods',  'Prepared Meals',  'Vegetables',  'Fruits',  'Dairy',  'Canned Goods', 'Any',];
 
 function Requests() {
   const { user, isNgo } = useAuth();
@@ -115,9 +107,7 @@ function Requests() {
     }
   };
 
-  if (!isNgo) {
-    return <Navigate to="/" replace />;
-  }
+  if (!isNgo) {return <Navigate to="/" replace />;}
 
   const hasCoordinates = profile.latitude !== '' && profile.longitude !== '';
 

@@ -1,21 +1,9 @@
-import {
-  useState,
-  useEffect
-} from 'react';
-
-import {
-  getFoodListings,
-  createFoodListing,
-  getRestaurants
-} from '../api';
-
+import {  useState,  useEffect} from 'react';
+import {  getFoodListings,  createFoodListing,  getRestaurants} from '../api';
 import { useAuth } from '../auth/AuthContext';
 
 function FoodListings() {
-  const {
-    user,
-    isRestaurant,
-  } = useAuth();
+  const {  user,  isRestaurant,} = useAuth();
 
   const [foodListings, setFoodListings] = useState([]);
   const [restaurants, setRestaurants] = useState([]);
@@ -37,15 +25,7 @@ function FoodListings() {
     shelfLifeHours: ''
   });
 
-  const categories = [
-    'Baked Goods',
-    'Prepared Meals',
-    'Vegetables',
-    'Fruits',
-    'Dairy',
-    'Canned Goods',
-    'Other'
-  ];
+  const categories = [  'Baked Goods',  'Prepared Meals',  'Vegetables',  'Fruits',  'Dairy',  'Canned Goods',  'Other'];
 
   useEffect(() => {
     fetchData();
@@ -226,7 +206,6 @@ function FoodListings() {
       {isRestaurant && (
         <div className="form-section">
           <h5>Add New Food Listing</h5>
-
           <div className="alert alert-info">
             <strong>Restaurant:</strong> {user?.name}
             <br />
@@ -339,9 +318,7 @@ function FoodListings() {
                   </button>
 
                   {hasLocation && (
-                    <span className="badge badge-success" style={{ padding: '0.55rem 0.85rem' }}>
-                      ✓ Pickup location pinned
-                    </span>
+                    <span className="badge badge-success" style={{ padding: '0.55rem 0.85rem' }}>  ✓ Pickup location pinned  </span>
                   )}
                 </div>
               </div>
@@ -400,16 +377,10 @@ function FoodListings() {
                     <td>#{food.id}</td>
                     <td><strong>{food.foodName}</strong></td>
                     <td>{food.quantity}</td>
-                    <td>
-                      <span className="badge badge-info">{food.category}</span>
-                    </td>
+                    <td> <span className="badge badge-info">{food.category}</span></td>
                     <td>{getRestaurantName(food.restaurantId)}</td>
                     <td>{food.shelfLifeHours}h</td>
-                    <td>
-                      <span className="badge badge-success">
-                        {food.status || 'AVAILABLE'}
-                      </span>
-                    </td>
+                    <td><span className="badge badge-success"> {food.status || 'AVAILABLE'}</span></td>
                   </tr>
                 ))}
               </tbody>

@@ -1,29 +1,14 @@
-import {
-  useState,
-  useEffect
-} from 'react';
-
-import {
-  getFoodListings,
-  matchFood,
-  getMatches,
-  getNGOs
-} from '../api';
-
+import {  useState,  useEffect} from 'react';
+import {  getFoodListings,  matchFood,  getMatches,  getNGOs} from '../api';
 import { useAuth } from '../auth/AuthContext';
-
 
 function Matching() {
 
-  const {
-    user,
-    isRestaurant,
-  } = useAuth();
+  const {  user,  isRestaurant,} = useAuth();
 
   const [foodListings, setFoodListings] = useState([]);
   const [matches, setMatches] = useState([]);
   const [ngos, setNgos] = useState([]);
-
   const [loading, setLoading] = useState(true);
   const [matchingId, setMatchingId] = useState(null);
   const [error, setError] = useState(null);
@@ -35,14 +20,8 @@ function Matching() {
 
   const fetchData = async () => {
     try {
-      const [
-        foodResponse,
-        matchesResponse,
-        ngosResponse
-      ] = await Promise.all([
-        getFoodListings(),
-        getMatches(),
-        getNGOs()
+      const [  foodResponse,  matchesResponse, ngosResponse] = await Promise.all([
+        getFoodListings(),getMatches(),  getNGOs()
       ]);
 
       setFoodListings(foodResponse.data || []);
@@ -56,12 +35,8 @@ function Matching() {
     }
   };
 
-  /*
-   * Match food
-   *
-   * Only Restaurant users get
-   * the Match Food button.
-   */
+  /* Match food
+   * Only Restaurant users get the Match Food button. */
   const handleMatch = async (foodId) => {
     setMatchingId(foodId);
     setError(null);
@@ -93,17 +68,12 @@ function Matching() {
     }
   };
 
-  /*
-   * AVAILABLE FOOD
-   */
+  /* AVAILABLE FOOD*/
   const availableFood = foodListings.filter(
     (food) => !food.status || food.status.toUpperCase() === 'AVAILABLE'
   );
 
-  /*
-   * Restaurant should see its own food.
-   * NGO can see available food.
-   */
+  /* Restaurant should see its own food. NGO can see available food.*/
   const visibleFood =
     isRestaurant && user?.restaurantId
       ? availableFood.filter(
@@ -125,17 +95,14 @@ function Matching() {
 
       {/* ERROR */}
       {error && (
-        <div className="alert alert-danger">
-          {error}
-        </div>
+        <div className="alert alert-danger"> {error}  </div>
       )}
 
       {/* SUCCESS MESSAGE */}
       {matchResult && (
         <div className="alert alert-success">
           <strong>Matching successful!</strong>
-          <div className="mt-2">
-            You have been successfully matched with{' '}
+          <div className="mt-2"> You have been successfully matched with{' '}
             <strong>{matchResult.ngoName}</strong>. Contact them on{' '}
             <strong>{matchResult.ngoNumber}</strong>.
           </div>
@@ -146,9 +113,7 @@ function Matching() {
           AVAILABLE FOOD
       ========================= */}
       <div className="content-card">
-        <h5>
-          Available Food ({visibleFood.length})
-        </h5>
+        <h5> Available Food ({visibleFood.length}) </h5>
 
         {loading ? (
           <div className="loading-spinner">
@@ -157,9 +122,7 @@ function Matching() {
             </div>
           </div>
         ) : visibleFood.length === 0 ? (
-          <div className="empty-state">
-            No food is currently available for matching.
-          </div>
+          <div className="empty-state"> No food is currently available for matching. </div>
         ) : (
           <div className="table-responsive">
             <table className="table">
@@ -177,15 +140,9 @@ function Matching() {
                 {visibleFood.map((food) => (
                   <tr key={food.id}>
                     <td>#{food.id}</td>
-                    <td>
-                      <strong>{food.foodName}</strong>
-                    </td>
+                    <td><strong>{food.foodName}</strong></td>
                     <td>{food.quantity}</td>
-                    <td>
-                      <span className="badge badge-info">
-                        {food.category}
-                      </span>
-                    </td>
+                    <td><span className="badge badge-info">{food.category} </span>  </td>
                     <td>{food.shelfLifeHours}h</td>
                     <td>
                       {isRestaurant ? (
@@ -197,9 +154,7 @@ function Matching() {
                           {matchingId === food.id ? 'Matching...' : 'Match Food'}
                         </button>
                       ) : (
-                        <span className="text-muted">
-                          Restaurant manages matching
-                        </span>
+                        <span className="text-muted"> Restaurant manages matching </span>
                       )}
                     </td>
                   </tr>
@@ -236,22 +191,14 @@ function Matching() {
                   const matchedNGO = ngos.find((n) => n.id === match.ngoId);
                   return (
                     <tr key={match.id || index}>
-                      <td>
-                        {match.id ? `#${match.id}` : `#${index + 1}`}
-                      </td>
+                      <td> {match.id ? `#${match.id}` : `#${index + 1}`} </td>
                       <td>
                         {match.foodListingId
                           ? `Food #${match.foodListingId}`
                           : '-'}
                       </td>
-                      <td>
-                        {matchedNGO ? matchedNGO.name : match.ngoId ? `NGO #${match.ngoId}` : '-'}
-                      </td>
-                      <td>
-                        <span className="badge badge-success">
-                          {match.status || 'MATCHED'}
-                        </span>
-                      </td>
+                      <td>{matchedNGO ? matchedNGO.name : match.ngoId ? `NGO #${match.ngoId}` : '-'}   </td>
+                      <td>  <span className="badge badge-success">  {match.status || 'MATCHED'} </span> </td>
                     </tr>
                   );
                 })}

@@ -68,7 +68,6 @@ function Login() {
         if (data.role && data.role.toUpperCase() !== role.toUpperCase()) {
           logout(); // Invalidate stored session
           const actualRole = data.role === 'RESTAURANT' ? 'Restaurant' : 'NGO';
-          const chosenRole = role === 'RESTAURANT' ? 'Restaurant' : 'NGO';
           throw new Error(
             `This account is registered as a ${actualRole}. Please try a different email.`
           );
@@ -109,15 +108,10 @@ function Login() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-
         <div className="auth-brand">
           <h1>ZeroWaste Connect</h1>
-          <p>
-            Restaurants donate surplus food.
-            NGOs request and redistribute it.
-          </p>
+          <p>  Restaurants donate surplus food.  NGOs request and redistribute it.  </p>
         </div>
-
         <div className="auth-toggle">
           <button
             type="button"
@@ -204,9 +198,7 @@ function Login() {
                 }
               />
 
-              <label className="form-label">
-                Contact number
-              </label>
+              <label className="form-label"> Contact number </label>
 
               <input
                 className="form-control mb-3"
@@ -217,9 +209,7 @@ function Login() {
                 placeholder="Enter phone number"
               />
 
-              <label className="form-label">
-                Location
-              </label>
+              <label className="form-label">  Location  </label>
 
               <input
                 className="form-control mb-3"
@@ -232,9 +222,7 @@ function Login() {
             </>
           )}
 
-          <label className="form-label">
-            Email
-          </label>
+          <label className="form-label">  Email</label>
 
           <input
             type="email"
@@ -246,9 +234,7 @@ function Login() {
             placeholder="you@example.com"
           />
 
-          <label className="form-label">
-            Password
-          </label>
+          <label className="form-label">  Password </label>
 
           <input
             type="password"

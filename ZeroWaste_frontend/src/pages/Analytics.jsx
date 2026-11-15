@@ -1,42 +1,14 @@
 import { useState, useEffect } from 'react';
 import AddImage from '../assets/image1.png';
 import { useNavigate } from 'react-router-dom';
-import {
-  Chart as ChartJS,
-  ArcElement,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend
-} from 'chart.js';
+import {  Chart as ChartJS,  ArcElement,  CategoryScale,  LinearScale,  BarElement,  PointElement,  LineElement,  Title,  Tooltip,  Legend} from 'chart.js';
 import { Pie, Bar, Doughnut } from 'react-chartjs-2';
-import {
-  getAnalytics,
-  getRestaurants,
-  getNGOs,
-  getFoodListings,
-  getMatches
-} from '../api';
+import {  getAnalytics,  getRestaurants,  getNGOs,  getFoodListings,  getMatches} from '../api';
 
-ChartJS.register(
-  ArcElement,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend
-);
+ChartJS.register(  ArcElement,  CategoryScale,  LinearScale,  BarElement,  PointElement,  LineElement,  Title,  Tooltip,  Legend);
 
 function Analytics() {
   const navigate = useNavigate();
-
   const [analytics, setAnalytics] = useState(null);
   const [restaurants, setRestaurants] = useState([]);
   const [ngos, setNGOs] = useState([]);
@@ -48,13 +20,7 @@ function Analytics() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [
-          analyticsRes,
-          restaurantsRes,
-          ngosRes,
-          foodRes,
-          matchesRes
-        ] = await Promise.all([
+        const [ analyticsRes, restaurantsRes, ngosRes, foodRes, matchesRes] = await Promise.all([
           getAnalytics(),
           getRestaurants(),
           getNGOs(),
@@ -98,42 +64,15 @@ function Analytics() {
 
   // --- 1. KPI CARDS ---
   const kpis = [
-    {
-      label: 'Active Restaurants',
-      value: analytics?.restaurants || 0,
-      icon: ''
-    },
-    {
-      label: 'Partner NGOs',
-      value: analytics?.ngos || 0,
-      icon: ''
-    },
-    {
-      label: 'Food Listings',
-      value: analytics?.foodListings || 0,
-      icon: ''
-    },
-    {
-      label: 'Matches Completed',
-      value: analytics?.matches || 0,
-      icon: ''
-    },
-    {
-      label: 'Food Saved (kg)',
-      value: analytics?.foodSavedKg || 0,
-      icon: ''
-    },
+    {label: 'Active Restaurants',value: analytics?.restaurants || 0,icon: ''},
+    {label: 'Partner NGOs',value: analytics?.ngos || 0,icon: ''},
+    {label: 'Food Listings',value: analytics?.foodListings || 0,icon: ''},
+    {label: 'Matches Completed',value: analytics?.matches || 0,icon: ''},
+    {label: 'Food Saved (kg)',value: analytics?.foodSavedKg || 0,icon: ''},
   ];
 
   // --- 2. CHART: SUPPLY VS DEMAND BY CATEGORY ---
-  const allCategories = [
-    'Baked Goods',
-    'Prepared Meals',
-    'Vegetables',
-    'Fruits',
-    'Dairy',
-    'Canned Goods'
-  ];
+  const allCategories = [  'Baked Goods', 'Prepared Meals', 'Vegetables', 'Fruits', 'Dairy','Canned Goods'];
 
   const categorySupply = {};
   const categoryDemand = {};
@@ -145,8 +84,7 @@ function Analytics() {
 
   foodListings.forEach((f) => {
     const cat = f.category || 'Other';
-    categorySupply[cat] =
-      (categorySupply[cat] || 0) + (Number(f.quantity) || 0);
+    categorySupply[cat] =  (categorySupply[cat] || 0) + (Number(f.quantity) || 0);
   });
 
   ngos.forEach((n) => {
@@ -327,10 +265,7 @@ function Analytics() {
   });
 
   const recoveryData = {
-    labels: [
-      'Rescued / Matched Units',
-      'Unclaimed Surplus Units'
-    ],
+    labels: ['Rescued / Matched Units','Unclaimed Surplus Units'],
     datasets: [
       {
         data:
@@ -346,11 +281,7 @@ function Analytics() {
 
   const recoveryRatePct =
     matchedUnits + uncollectedUnits > 0
-      ? Math.round(
-          (matchedUnits /
-            (matchedUnits + uncollectedUnits)) *
-            100
-        )
+      ? Math.round((matchedUnits /(matchedUnits + uncollectedUnits)) *100)
       : 0;
 
   const recoveryOptions = {
@@ -375,10 +306,7 @@ function Analytics() {
       ========================= */}
       <nav className="analytics-navbar">
 
-        <div
-          className="analytics-brand"
-          onClick={() => navigate('/')}
-        >
+        <div  className="analytics-brand"  onClick={() => navigate('/')}>
           <span className="analytics-brand-icon">🌱</span>
           <span>ZeroWaste Connect</span>
         </div>
@@ -390,7 +318,6 @@ function Analytics() {
         >
           ← Back to Home
         </button>
-
       </nav>
 
 
@@ -398,98 +325,50 @@ function Analytics() {
           PAGE HEADER
       ========================= */}
       <div className="page-header">
-
         <div className="page-header-text">
-
-          <span className="page-header-label">
-            PLATFORM OVERVIEW
-          </span>
-
-          <h1>
-            Platform Analytics
-          </h1>
-
-          <p>
-            Monitor food recovery, donations, matches, and
-            supply-demand activity across ZeroWaste Connect.
-          </p>
-
+          <span className="page-header-label"> PLATFORM OVERVIEW</span>
+          <h1> Platform Analytics</h1>
+          <p>Monitor food recovery, donations, matches, and supply-demand activity across ZeroWaste Connect.</p>
         </div>
-
-        <div className="page-header-icon">
-          <img src={AddImage} width="47px" height="50px"></img>
-        </div>
-
+        <div className="page-header-icon"><img src={AddImage} width="47px" height="50px"></img></div>
       </div>
-
 
       {/* =========================
           KPI CARDS
       ========================= */}
       <div className="kpi-grid">
-
         {kpis.map((kpi, idx) => (
           <div key={idx} className="kpi-card">
-
-            <span className="icon">
-              {kpi.icon}
-            </span>
-
-            <div className="label">
-              {kpi.label}
-            </div>
-
-            <div className="value">
-              {kpi.value.toLocaleString()}
-            </div>
-
+            <span className="icon">{kpi.icon}</span>
+            <div className="label">{kpi.label}</div>
+            <div className="value">{kpi.value.toLocaleString()}</div>
           </div>
         ))}
-
       </div>
-
 
       {/* =========================
           ROW 1
           RECOVERY + CATEGORY
       ========================= */}
       <div className="two-column">
-
         <div className="content-card circular-chart">
-          <Doughnut
-            data={recoveryData}
-            options={recoveryOptions}
-          />
+          <Doughnut data={recoveryData} options={recoveryOptions}/>
         </div>
-
         <div className="content-card circular-chart">
-          <Pie
-            data={pieData}
-            options={pieOptions}
-          />
+          <Pie data={pieData} options={pieOptions}/>
         </div>
-
       </div>
-
 
       {/* =========================
           ROW 2
           MATCH QUALITY + SUPPLY/DEMAND
       ========================= */}
       <div className="two-column">
-
         <div className="content-card bar-chart">
-          <Bar
-            data={qualityScoreData}
-            options={qualityScoreOptions}
-          />
+          <Bar data={qualityScoreData} options={qualityScoreOptions} />
         </div>
-
         <div className="content-card bar-chart">
-          <Bar
-            data={supplyDemandData}
-            options={supplyDemandOptions}
-          />
+          <Bar data={supplyDemandData} options={supplyDemandOptions}/>
         </div>
 
       </div>
@@ -502,19 +381,10 @@ function Analytics() {
 
         {/* TOP RESTAURANTS */}
         <div className="content-card analytics-chart">
-
-          <h5>
-            Top Contributing Restaurants
-          </h5>
-
-          <p className="table-subtitle">
-            Total quantity donated
-          </p>
-
+          <h5>Top Contributing Restaurants</h5>
+          <p className="table-subtitle"> Total quantity donated </p>
           <div className="table-responsive">
-
             <table className="table">
-
               <thead>
                 <tr>
                   <th>Restaurant</th>
@@ -522,7 +392,6 @@ function Analytics() {
                   <th>Total Units</th>
                 </tr>
               </thead>
-
               <tbody>
 
                 {restaurants.slice(0, 2).map((r) => {
@@ -539,48 +408,24 @@ function Analytics() {
 
                   return (
                     <tr key={r.id}>
-
-                      <td>
-                        <strong>{r.name}</strong>
-                      </td>
-
-                      <td>
-                        {items.length}
-                      </td>
-
-                      <td>
-                        {totalQty} units
-                      </td>
-
+                      <td><strong>{r.name}</strong></td>
+                      <td> {items.length}</td>
+                      <td> {totalQty} units</td>
                     </tr>
                   );
-
                 })}
-
               </tbody>
-
             </table>
-
           </div>
-
         </div>
-
 
         {/* NGO SUMMARY */}
         <div className="content-card analytics-chart">
-
-          <h5>
-            NGO Demand & Capacity Summary
-          </h5>
-
-          <p className="table-subtitle">
-            Current requirements across partner NGOs
-          </p>
+          <h5> NGO Demand & Capacity Summary</h5>
+          <p className="table-subtitle"> Current requirements across partner NGOs</p>
 
           <div className="table-responsive">
-
             <table className="table">
-
               <thead>
                 <tr>
                   <th>NGO</th>
@@ -589,45 +434,20 @@ function Analytics() {
                   <th>Demand</th>
                 </tr>
               </thead>
-
               <tbody>
-
                 {ngos.slice(0, 2).map((ngo) => (
-
                   <tr key={ngo.id}>
-
-                    <td>
-                      <strong>{ngo.name}</strong>
-                    </td>
-
-                    <td>
-                      <span className="badge badge-info">
-                        {ngo.categoryPreference}
-                      </span>
-                    </td>
-
-                    <td>
-                      {ngo.capacity}
-                    </td>
-
-                    <td>
-                      {ngo.currentDemand}
-                    </td>
-
+                    <td><strong>{ngo.name}</strong> </td>
+                    <td><span className="badge badge-info">{ngo.categoryPreference}</span></td>
+                    <td>{ngo.capacity}</td>
+                    <td> {ngo.currentDemand}</td>
                   </tr>
-
                 ))}
-
               </tbody>
-
             </table>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
   );
 }
